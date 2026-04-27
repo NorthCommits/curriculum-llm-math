@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "stage1_prealgebra",
+    "val_losses": [
+      1.391,
+      0.721
+    ],
+    "final_val_loss": 0.721,
+    "resumed_from": null
+  },
+  {
+    "stage": "stage2_algebra",
+    "val_losses": [
+      0.75,
+      0.803
+    ],
+    "final_val_loss": 0.803,
+    "resumed_from": "./adapters/curriculum/stage1_prealgebra"
+  },
+  {
+    "stage": "stage3_intermediate_algebra",
+    "val_losses": [
+      0.743,
+      0.657
+    ],
+    "final_val_loss": 0.657,
+    "resumed_from": "./adapters/curriculum/stage2_algebra"
+  },
+  {
+    "stage": "stage4_counting_probability",
+    "val_losses": [
+      1.079,
+      1.005
+    ],
+    "final_val_loss": 1.005,
+    "resumed_from": "./adapters/curriculum/stage3_intermediate_algebra"
+  },
+  {
+    "stage": "stage5_number_theory",
+    "val_losses": [
+      1.027,
+      0.989
+    ],
+    "final_val_loss": 0.989,
+    "resumed_from": "./adapters/curriculum/stage4_counting_probability"
+  }
+]

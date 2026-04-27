@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Model weights (too large for git)
+models/
+
+# Adapters (too large for git)
+adapters/
+
+# Data (downloaded from HuggingFace, reproducible)
+data/
+
+# Results and plots (reproducible by running scripts)
+# results/
+
+# YAML configs (generated programmatically during training)
+adaptive_config_*.yaml
+lora_config*.yaml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.cursor/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log
+*.out

@@ -1,0 +1,34 @@
+{
+  "per_topic": {
+    "algebra": {
+      "direct": 0.243,
+      "cot": 0.202,
+      "few_shot": 0.184
+    },
+    "counting_probability": {
+      "direct": 0.178,
+      "cot": 0.193,
+      "few_shot": 0.154
+    },
+    "intermediate_algebra": {
+      "direct": 0.023,
+      "cot": 0.023,
+      "few_shot": 0.023
+    },
+    "number_theory": {
+      "direct": 0.198,
+      "cot": 0.146,
+      "few_shot": 0.119
+    },
+    "prealgebra": {
+      "direct": 0.252,
+      "cot": 0.221,
+      "few_shot": 0.166
+    }
+  },
+  "overall": {
+    "direct": 0.186,
+    "cot": 0.162,
+    "few_shot": 0.133
+  }
+}

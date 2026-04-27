@@ -1,0 +1,137 @@
+{
+  "config": {
+    "iters_per_epoch": 100,
+    "max_epochs_per_stage": 4,
+    "patience": 2,
+    "min_improvement": 0.01,
+    "forgetting_threshold": 0.15,
+    "probe_lookback": 2
+  },
+  "global_best_val_loss": 0.798,
+  "global_best_adapter": "./adapters/adaptive/_global_best",
+  "stage_baseline_losses": {
+    "stage1_prealgebra": 0.798,
+    "stage2_algebra": 0.879
+  },
+  "stages": [
+    {
+      "stage": "stage1_prealgebra",
+      "epochs": [
+        {
+          "epoch": 1,
+          "val_losses": [
+            1.391,
+            0.798
+          ],
+          "final_val": 0.798
+        },
+        {
+          "epoch": 2,
+          "val_losses": [
+            0.796,
+            0.932
+          ],
+          "final_val": 0.932
+        },
+        {
+          "epoch": 3,
+          "val_losses": [
+            0.929,
+            1.058
+          ],
+          "final_val": 1.058
+        }
+      ],
+      "gate_decisions": [
+        {
+          "epoch": 1,
+          "val_loss": 0.798,
+          "improvement": Infinity,
+          "patience": 0,
+          "decision": "Improved by inf \u2014 continue"
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.932,
+          "improvement": -0.134,
+          "patience": 1,
+          "decision": "No improvement (-0.1340 < 0.01) \u2014 patience 1/2"
+        },
+        {
+          "epoch": 3,
+          "val_loss": 1.058,
+          "improvement": -0.26,
+          "patience": 2,
+          "decision": "No improvement (-0.2600 < 0.01) \u2014 patience 2/2"
+        }
+      ],
+      "forgetting": null,
+      "final_adapter": "./adapters/adaptive/stage1_prealgebra_epoch1",
+      "outcome": "early_stop_epoch_3"
+    },
+    {
+      "stage": "stage2_algebra",
+      "epochs": [
+        {
+          "epoch": 1,
+          "val_losses": [
+            0.796,
+            0.879
+          ],
+          "final_val": 0.879
+        },
+        {
+          "epoch": 2,
+          "val_losses": [
+            0.887,
+            0.98
+          ],
+          "final_val": 0.98
+        },
+        {
+          "epoch": 3,
+          "val_losses": [
+            0.979,
+            1.045
+          ],
+          "final_val": 1.045
+        }
+      ],
+      "gate_decisions": [
+        {
+          "epoch": 1,
+          "val_loss": 0.879,
+          "improvement": Infinity,
+          "patience": 0,
+          "decision": "Improved by inf \u2014 continue"
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.98,
+          "improvement": -0.101,
+          "patience": 1,
+          "decision": "No improvement (-0.1010 < 0.01) \u2014 patience 1/2"
+        },
+        {
+          "epoch": 3,
+          "val_loss": 1.045,
+          "improvement": -0.166,
+          "patience": 2,
+          "decision": "No improvement (-0.1660 < 0.01) \u2014 patience 2/2"
+        }
+      ],
+      "forgetting": {
+        "detected": true,
+        "probe_results": {
+          "stage1_prealgebra": {
+            "baseline_loss": 0.798,
+            "current_loss": 0.929,
+            "rise_pct": 0.1642
+          }
+        }
+      },
+      "final_adapter": "./adapters/adaptive/_global_best",
+      "outcome": "rollback_forgetting"
+    }
+  ]
+}
